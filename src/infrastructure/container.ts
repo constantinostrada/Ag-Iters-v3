@@ -4,10 +4,12 @@ import { ListPublishedPostsUseCase } from '@/application/use-cases/post/ListPubl
 import { PublishPostUseCase } from '@/application/use-cases/post/PublishPostUseCase';
 import { CreateUserUseCase } from '@/application/use-cases/user/CreateUserUseCase';
 import { GetUserByIdUseCase } from '@/application/use-cases/user/GetUserByIdUseCase';
+import { GetTransactionSummaryUseCase } from '@/application/use-cases/transaction/GetTransactionSummaryUseCase';
 
 import { CryptoIdGenerator } from './id/CryptoIdGenerator';
 import { InMemoryPostRepository } from './persistence/InMemoryPostRepository';
 import { InMemoryUserRepository } from './persistence/InMemoryUserRepository';
+import { InMemoryTransactionRepository } from './persistence/InMemoryTransactionRepository';
 
 /**
  * container.ts — Infrastructure / Composition Root
@@ -52,4 +54,12 @@ export function makeCreateUserUseCase(): CreateUserUseCase {
 
 export function makeGetUserByIdUseCase(): GetUserByIdUseCase {
   return new GetUserByIdUseCase(userRepository);
+}
+
+// ── Transactions ─────────────────────────────────────────────────────────────
+
+const transactionRepository = new InMemoryTransactionRepository();
+
+export function makeGetTransactionSummaryUseCase(): GetTransactionSummaryUseCase {
+  return new GetTransactionSummaryUseCase(transactionRepository);
 }
