@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "chiron-memory-v2": {
+      "command": "/opt/homebrew/Cellar/node@20/20.20.0/bin/node",
+      "args": [
+        "/Users/constantinostrada/Desktop/Ditto/chiron-daemon/src/cli/index.ts",
+        "mcp",
+        "--agent-id",
+        "0PTZl87jkx5y2xtM6qe0",
+        "--task-id",
+        "Af9I8bWRgkotvvCFYoSX",
+        "--project-id",
+        "qA2WbHbO3i606860XfPr",
+        "--server",
+        "http://localhost:3011"
+      ]
+    }
+  }
+}
