@@ -1,3 +1,4 @@
+import { SearchEmployeesUseCase } from '@/application/use-cases/employee/SearchEmployeesUseCase';
 import { CreatePostUseCase } from '@/application/use-cases/post/CreatePostUseCase';
 import { GetPostBySlugUseCase } from '@/application/use-cases/post/GetPostBySlugUseCase';
 import { ListPublishedPostsUseCase } from '@/application/use-cases/post/ListPublishedPostsUseCase';
@@ -6,6 +7,7 @@ import { CreateUserUseCase } from '@/application/use-cases/user/CreateUserUseCas
 import { GetUserByIdUseCase } from '@/application/use-cases/user/GetUserByIdUseCase';
 
 import { CryptoIdGenerator } from './id/CryptoIdGenerator';
+import { InMemoryEmployeeRepository } from './persistence/InMemoryEmployeeRepository';
 import { InMemoryPostRepository } from './persistence/InMemoryPostRepository';
 import { InMemoryUserRepository } from './persistence/InMemoryUserRepository';
 
@@ -27,6 +29,7 @@ import { InMemoryUserRepository } from './persistence/InMemoryUserRepository';
 const idGenerator = new CryptoIdGenerator();
 const postRepository = new InMemoryPostRepository();
 const userRepository = new InMemoryUserRepository();
+const employeeRepository = new InMemoryEmployeeRepository();
 
 // ── Use Case Factories ────────────────────────────────────────────────────────
 
@@ -52,4 +55,8 @@ export function makeCreateUserUseCase(): CreateUserUseCase {
 
 export function makeGetUserByIdUseCase(): GetUserByIdUseCase {
   return new GetUserByIdUseCase(userRepository);
+}
+
+export function makeSearchEmployeesUseCase(): SearchEmployeesUseCase {
+  return new SearchEmployeesUseCase(employeeRepository);
 }
