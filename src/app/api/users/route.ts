@@ -22,7 +22,7 @@ export async function POST(request: NextRequest): Promise<Response> {
     const dto: CreateUserInputDto = {
       name: body.name,
       email: body.email,
-      role: body.role,
+      ...(body.role ? { role: body.role } : {}),
     };
 
     const useCase = makeCreateUserUseCase();

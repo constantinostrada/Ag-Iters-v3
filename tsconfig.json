@@ -2,24 +2,33 @@
   "compilerOptions": {
     /* Language & Environment */
     "target": "ES2020",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "jsx": "preserve",
-
     /* Module Resolution */
     "module": "esnext",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "allowJs": false,
-
     /* Paths / Aliases */
     "baseUrl": ".",
     "paths": {
-      "@/domain/*":         ["src/domain/*"],
-      "@/application/*":   ["src/application/*"],
-      "@/infrastructure/*":["src/infrastructure/*"],
-      "@/interfaces/*":    ["src/interfaces/*"]
+      "@/domain/*": [
+        "src/domain/*"
+      ],
+      "@/application/*": [
+        "src/application/*"
+      ],
+      "@/infrastructure/*": [
+        "src/infrastructure/*"
+      ],
+      "@/interfaces/*": [
+        "src/interfaces/*"
+      ]
     },
-
     /* Strict Type Checking */
     "strict": true,
     "noUncheckedIndexedAccess": true,
@@ -27,23 +36,33 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "exactOptionalPropertyTypes": true,
-
     /* Emit */
     "noEmit": true,
     "incremental": true,
-
     /* Interop */
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
-
     /* Source Maps */
     "sourceMap": true,
-
     /* Next.js plugin */
-    "plugins": [{ "name": "next" }],
-    "skipLibCheck": true
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "skipLibCheck": true,
+    "isolatedModules": true
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", ".next", "coverage"]
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next",
+    "coverage"
+  ]
 }
